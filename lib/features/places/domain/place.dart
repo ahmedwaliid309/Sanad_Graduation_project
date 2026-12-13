@@ -4,6 +4,17 @@ enum PlaceKind { clinic, pharmacy }
 
 enum PriceTier { economy, medium, high }
 
+const String kAboutPlaceholder =
+    'وصف مختصر عن النشاط وساعات العمل والتخصصات، بيتكتب هنا من مقدم الخدمة.';
+
+@immutable
+class ServiceItem {
+  const ServiceItem({required this.name, required this.price});
+
+  final String name;
+  final int price;
+}
+
 @immutable
 class Place {
   const Place({
@@ -15,6 +26,9 @@ class Place {
     required this.status,
     required this.tier,
     this.price,
+    this.specialty = '',
+    this.about = kAboutPlaceholder,
+    this.services = const [],
   });
 
   final String id;
@@ -25,4 +39,7 @@ class Place {
   final String status;
   final PriceTier tier;
   final int? price;
+  final String specialty;
+  final String about;
+  final List<ServiceItem> services;
 }

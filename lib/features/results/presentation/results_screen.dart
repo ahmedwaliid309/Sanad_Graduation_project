@@ -99,10 +99,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
                 sliver: SliverList.separated(
                   itemCount: _items.length,
                   separatorBuilder: (_, _) => const SizedBox(height: 12),
-                  itemBuilder: (_, i) => PlaceCard(
-                    key: ValueKey(_items[i].id),
-                    place: _items[i],
-                  ),
+                  itemBuilder: (_, i) =>
+                      PlaceCard(key: ValueKey(_items[i].id), place: _items[i]),
                 ),
               ),
           ],

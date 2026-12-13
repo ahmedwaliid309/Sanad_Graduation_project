@@ -4,4 +4,8 @@ abstract final class Routes {
   static const home = '/';
   static const filters = '/filters';
   static const results = '/results';
+  static const providerDetails = '/provider';
+  static const booking = '/booking';
+  static const orderConfirmed = '/order-confirmed';
+  static const trackOrder = '/track-order';
 }

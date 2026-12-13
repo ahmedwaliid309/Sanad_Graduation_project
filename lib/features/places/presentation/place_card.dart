@@ -1,19 +1,36 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:sanad/core/router/routes.dart';
 import 'package:sanad/core/theme/app_colors.dart';
 import 'package:sanad/core/theme/app_text.dart';
 import 'package:sanad/core/utils/arabic_digits.dart';
 import 'package:sanad/features/places/domain/place.dart';
 
-/// Shared by Home ("الأقرب ليك") and Results.
+/// Shared by Home, Results, Booking and Track Order.
+///
+/// * [navigable] — tapping opens the provider details (set false on screens
+///   where the card is only informational).
+/// * [priceText] / [metaText] — override the default second line.
 class PlaceCard extends StatelessWidget {
-  const PlaceCard({super.key, required this.place});
+  const PlaceCard({
+    super.key,
+    required this.place,
+    this.navigable = true,
+    this.priceText,
+    this.metaText,
+  });
 
   final Place place;
+  final bool navigable;
+  final String? priceText;
+  final String? metaText;
 
   @override
   Widget build(BuildContext context) {
-    final price = place.price == null ? '—' : '${arDigits(place.price!)} ج';
-    final meta = '${arDigits(place.distanceKm)} كم · ${place.status}';
+    final price =
+        priceText ??
+        (place.price == null ? '—' : '${arDigits(place.price!)} ج');
+    final meta =
+        metaText ?? '${arDigits(place.distanceKm)} كم · ${place.status}';
 
     return Material(
       color: Colors.white,
@@ -23,9 +40,11 @@ class PlaceCard extends StatelessWidget {
         side: const BorderSide(color: AppColors.border),
       ),
       child: InkWell(
-        onTap: () {
-          // TODO: open place details.
-        },
+        onTap: navigable
+            ? () =>
+                  Navigator.of(context)
+                      .pushNamed(Routes.providerDetails, arguments: place)
+            : null,
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Row(

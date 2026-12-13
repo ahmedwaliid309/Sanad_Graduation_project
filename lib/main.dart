@@ -26,8 +26,8 @@ class MyApp extends StatelessWidget {
           Routes.home => const HomeScreen(),
           Routes.filters => const FiltersScreen(),
           Routes.results => ResultsScreen(
-              filters: settings.arguments as Filters? ?? Filters.none,
-            ),
+            filters: settings.arguments as Filters? ?? Filters.none,
+          ),
           _ => null,
         };
         if (page == null) return null;

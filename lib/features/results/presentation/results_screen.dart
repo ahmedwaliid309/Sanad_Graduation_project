@@ -53,52 +53,58 @@ class _ResultsScreenState extends State<ResultsScreen> {
       ),
       body: SafeArea(
         bottom: false,
-        child: Column(
-          children: [
-            Padding(
+        // One scroll view for the whole screen: header + list scroll together,
+        // so nothing can overflow on short screens, landscape or with keyboard.
+        child: CustomScrollView(
+          slivers: [
+            SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ScreenHeader(title: widget.filters.resultsTitle),
-                  const SizedBox(height: 16),
-                  const AppSearchField(),
-                  const SizedBox(height: 14),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final mode in SortMode.values)
-                        FilterChipButton(
-                          label: mode.label,
-                          selected: mode == _sort,
-                          onTap: () => _setSort(mode),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Text(_sort.caption, style: AppText.caption),
-                  const SizedBox(height: 12),
-                ],
+              sliver: SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ScreenHeader(title: widget.filters.resultsTitle),
+                    const SizedBox(height: 16),
+                    const AppSearchField(),
+                    const SizedBox(height: 14),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final mode in SortMode.values)
+                          FilterChipButton(
+                            label: mode.label,
+                            selected: mode == _sort,
+                            onTap: () => _setSort(mode),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Text(_sort.caption, style: AppText.caption),
+                    const SizedBox(height: 12),
+                  ],
+                ),
               ),
             ),
-            Expanded(
-              child: _items.isEmpty
-                  ? const Center(
-                      child: Text('مفيش نتائج مطابقة', style: AppText.caption),
-                    )
-                  : ListView.builder(
-                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-                      itemCount: _items.length,
-                      itemBuilder: (_, i) => Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: PlaceCard(
-                          key: ValueKey(_items[i].id),
-                          place: _items[i],
-                        ),
-                      ),
-                    ),
-            ),
+            if (_items.isEmpty)
+              const SliverFillRemaining(
+                hasScrollBody: false,
+                child: Center(
+                  child: Text('مفيش نتائج مطابقة', style: AppText.caption),
+                ),
+              )
+            else
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                sliver: SliverList.separated(
+                  itemCount: _items.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 12),
+                  itemBuilder: (_, i) => PlaceCard(
+                    key: ValueKey(_items[i].id),
+                    place: _items[i],
+                  ),
+                ),
+              ),
           ],
         ),
       ),

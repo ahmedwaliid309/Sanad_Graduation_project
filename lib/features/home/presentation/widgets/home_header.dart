@@ -23,23 +23,11 @@ class _Logo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'سند',
-          style: TextStyle(
-            fontSize: 34,
-            fontWeight: FontWeight.w900,
-            color: AppColors.primary,
-            height: 1,
-          ),
-        ),
-        Text(
-          'بنوصلك لمساعدك',
-          style: TextStyle(fontSize: 8, color: AppColors.primary),
-        ),
-      ],
+    return Image.asset(
+      'assets/images/logo.png',
+      height: 36,
+      fit: BoxFit.contain,
+      semanticLabel: 'سند',
     );
   }
 }

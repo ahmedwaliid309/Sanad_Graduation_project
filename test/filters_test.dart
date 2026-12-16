@@ -12,8 +12,12 @@ void main() {
     expect(ids, ['c1', 'c2']);
   });
 
-  test('craftsmen category has no mock results', () {
+  test('craftsmen category returns only craftsmen', () {
     const f = Filters(category: CategoryFilter.craftsmen);
-    expect(kPlaces.where(f.matches), isEmpty);
+    expect(kPlaces.where(f.matches).map((p) => p.id), ['w1', 'w2']);
+  });
+
+  test('home "nearby" is one clinic and one pharmacy', () {
+    expect(kNearby.map((p) => p.id), ['c1', 'p1']);
   });
 }

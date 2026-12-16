@@ -44,7 +44,7 @@ class Filters {
       CategoryFilter.all => true,
       CategoryFilter.clinics => p.kind == PlaceKind.clinic,
       CategoryFilter.pharmacies => p.kind == PlaceKind.pharmacy,
-      CategoryFilter.craftsmen => false, // no craftsmen in mock data yet
+      CategoryFilter.craftsmen => p.kind == PlaceKind.craftsman,
     };
     return categoryOk &&
         p.distanceKm <= maxDistanceKm &&

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:sanad/core/router/routes.dart';
 import 'package:sanad/core/theme/app_colors.dart';
 
 class AppBottomNav extends StatelessWidget {
@@ -65,4 +66,27 @@ class AppBottomNav extends StatelessWidget {
       ),
     );
   }
+}
+
+/// One place that decides what each bottom-nav tab does.
+/// [current] is the tab the calling screen belongs to.
+///   0 الرئيسية -> back to Home
+///   3 حسابي    -> Account (or back to it if we are deeper inside it)
+///   1 الطلبات / 2 المحادثة -> screens not built yet.
+void handleBottomNavTap(
+  BuildContext context,
+  int index, {
+  required int current,
+}) {
+  final navigator = Navigator.of(context);
+  if (index == 0) {
+    navigator.popUntil((route) => route.isFirst);
+  } else if (index == 3) {
+    if (current == 3) {
+      navigator.popUntil(ModalRoute.withName(Routes.account));
+    } else {
+      navigator.pushNamed(Routes.account);
+    }
+  }
+  // TODO: index 1 (orders) and 2 (chat) once their screens exist.
 }

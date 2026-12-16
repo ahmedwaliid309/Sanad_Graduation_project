@@ -47,9 +47,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
     return Scaffold(
       bottomNavigationBar: AppBottomNav(
         currentIndex: 0,
-        onTap: (i) {
-          if (i == 0) Navigator.of(context).popUntil((r) => r.isFirst);
-        },
+        onTap: (i) => handleBottomNavTap(context, i, current: 0),
       ),
       body: SafeArea(
         bottom: false,

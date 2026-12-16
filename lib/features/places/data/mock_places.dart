@@ -88,7 +88,40 @@ const List<Place> kPlaces = [
     specialty: 'أدوية ومستلزمات طبية',
     services: [ServiceItem(name: 'توصيل أدوية', price: 30)],
   ),
+  Place(
+    id: 'w1',
+    name: 'سباك [الاسم]',
+    kind: PlaceKind.craftsman,
+    rating: 4.6,
+    distanceKm: 1.8,
+    status: 'متاح',
+    tier: PriceTier.economy,
+    price: 80,
+    specialty: 'سباكة',
+    services: [
+      ServiceItem(name: 'معاينة', price: 80),
+      ServiceItem(name: 'إصلاح', price: 150),
+    ],
+  ),
+  Place(
+    id: 'w2',
+    name: 'كهربائي [الاسم]',
+    kind: PlaceKind.craftsman,
+    rating: 4.4,
+    distanceKm: 2.2,
+    status: 'متاح',
+    tier: PriceTier.economy,
+    price: 70,
+    specialty: 'كهرباء',
+    services: [
+      ServiceItem(name: 'معاينة', price: 70),
+      ServiceItem(name: 'إصلاح', price: 140),
+    ],
+  ),
 ];
 
 /// Home -> "الأقرب ليك": one clinic + one pharmacy.
-final List<Place> kNearby = [kPlaces.first, kPlaces.last];
+final List<Place> kNearby = [
+  kPlaces.firstWhere((p) => p.id == 'c1'),
+  kPlaces.firstWhere((p) => p.id == 'p1'),
+];

@@ -8,4 +8,10 @@ abstract final class Routes {
   static const booking = '/booking';
   static const orderConfirmed = '/order-confirmed';
   static const trackOrder = '/track-order';
+  static const notifications = '/notifications';
+  static const account = '/account';
+  static const editProfile = '/account/edit';
+  static const favorites = '/favorites';
+  static const settings = '/settings';
+  static const help = '/help';
 }

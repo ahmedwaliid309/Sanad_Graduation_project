@@ -5,9 +5,10 @@ import 'package:sanad/core/theme/app_text.dart';
 import 'package:sanad/core/utils/arabic_digits.dart';
 import 'package:sanad/core/utils/date_format.dart';
 import 'package:sanad/core/widgets/field_style.dart';
+import 'package:sanad/core/widgets/labeled_field.dart';
+import 'package:sanad/core/widgets/picker_field.dart';
 import 'package:sanad/core/widgets/screen_header.dart';
 import 'package:sanad/features/booking/domain/booking_request.dart';
-import 'package:sanad/features/booking/presentation/widgets/picker_field.dart';
 import 'package:sanad/features/places/domain/place.dart';
 import 'package:sanad/features/places/presentation/place_card.dart';
 
@@ -141,7 +142,7 @@ class _BookingScreenState extends State<BookingScreen> {
                   const SizedBox(height: 16),
                   PlaceCard(place: widget.place, navigable: false),
                   const SizedBox(height: 16),
-                  _Labeled(
+                  LabeledField(
                     label: 'نوع الخدمة',
                     child: PickerField(
                       hint: 'اختار الخدمة',
@@ -150,7 +151,7 @@ class _BookingScreenState extends State<BookingScreen> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  _Labeled(
+                  LabeledField(
                     label: 'التاريخ والوقت',
                     child: PickerField(
                       hint: 'اختار الموعد',
@@ -159,7 +160,7 @@ class _BookingScreenState extends State<BookingScreen> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  _Labeled(
+                  LabeledField(
                     label: 'ملاحظات',
                     child: TextField(
                       controller: _notes,
@@ -219,25 +220,6 @@ class _BookingScreenState extends State<BookingScreen> {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _Labeled extends StatelessWidget {
-  const _Labeled({required this.label, required this.child});
-
-  final String label;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label, style: AppText.body),
-        const SizedBox(height: 8),
-        child,
-      ],
     );
   }
 }

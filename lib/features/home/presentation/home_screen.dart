@@ -20,7 +20,10 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      bottomNavigationBar: AppBottomNav(currentIndex: 0, onTap: (_) {}),
+      bottomNavigationBar: AppBottomNav(
+        currentIndex: 0,
+        onTap: (i) => handleBottomNavTap(context, i, current: 0),
+      ),
       body: SafeArea(
         bottom: false,
         child: CustomScrollView(

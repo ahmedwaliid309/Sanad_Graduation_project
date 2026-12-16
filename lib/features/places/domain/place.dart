@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-enum PlaceKind { clinic, pharmacy }
+enum PlaceKind { clinic, pharmacy, craftsman }
 
 enum PriceTier { economy, medium, high }
 

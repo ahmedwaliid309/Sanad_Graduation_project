@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sanad/core/theme/app_colors.dart';
 import 'package:sanad/core/theme/app_text.dart';
+import 'package:sanad/features/home/presentation/widgets/notification_button.dart';
 
 class HomeHeader extends StatelessWidget {
   const HomeHeader({super.key});
@@ -12,6 +13,8 @@ class HomeHeader extends StatelessWidget {
         _Logo(), // right side in RTL
         Spacer(),
         _LocationPill(), // left side in RTL
+        SizedBox(width: 8),
+        NotificationButton(),
       ],
     );
   }
